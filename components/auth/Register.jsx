@@ -73,11 +73,11 @@ export default function Register({ onSuccess }) {
           </div>
           <div>
             <label className="block text-base font-medium">Email</label>
-            <input className="mt-1.5 w-full border rounded-xl p-3.5 text-lg focus:outline-none focus:ring-2 focus:ring-brand-500" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input className="mt-1.5 w-full border rounded-xl p-3.5 text-lg focus:outline-none focus:ring-2 focus:ring-brand-500" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
           </div>
           <div>
             <label className="block text-base font-medium">Password</label>
-            <input className="mt-1.5 w-full border rounded-xl p-3.5 text-lg focus:outline-none focus:ring-2 focus:ring-brand-500" type="password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <input className="mt-1.5 w-full border rounded-xl p-3.5 text-lg focus:outline-none focus:ring-2 focus:ring-brand-500" type="password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
           </div>
           <div>
             <label className="block text-base font-medium mb-2">Role</label>

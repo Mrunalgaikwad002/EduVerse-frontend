@@ -3,26 +3,32 @@ export default function Features() {
     {
       title: 'Real-time tracking',
       desc: 'Follow your course roadmap and see live progress as you learn.',
+      image: '/real time tracking.png',
     },
     {
       title: 'Secure payments',
       desc: 'Purchase premium courses safely with trusted providers.',
+      image: '/secure tracking.png',
     },
     {
       title: 'Fast matching',
       desc: 'Quickly find the right course with smart search and filters.',
+      image: '/fast matching.png',
     },
     {
       title: 'Reliable support',
       desc: 'In-app help and quick resolutions for a smooth experience.',
+      image: '/reliable support.png',
     },
     {
       title: 'Learner safety',
       desc: 'Verified instructors, reviews, and transparent guidelines.',
+      image: '/learner safety.png',
     },
     {
       title: 'Low wait times',
       desc: 'Optimized delivery—access content instantly and resume anytime.',
+      image: '/low wait times.png',
     },
   ];
 
@@ -35,8 +41,12 @@ export default function Features() {
         <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
           {cards.map((c, idx) => (
             <div key={c.title} className="rounded-2xl border bg-white p-6 shadow-sm hover:shadow-md transition">
-              <div className="h-28 w-full mb-4 grid place-items-center">
-                <div className="h-24 w-32 rounded-xl bg-gradient-to-tr from-brand-500 to-accent-500 opacity-90" />
+              <div className="h-48 w-full mb-4 relative overflow-hidden rounded-xl bg-gray-50 flex items-center justify-center">
+                <img 
+                  src={c.image} 
+                  alt={c.title}
+                  className="max-h-full max-w-full object-contain rounded-xl"
+                />
               </div>
               <h3 className="font-semibold text-gray-900 text-xl md:text-2xl">{c.title}</h3>
               <p className="mt-2 text-base text-gray-600 leading-relaxed">{c.desc}</p>

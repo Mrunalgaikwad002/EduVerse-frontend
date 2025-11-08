@@ -54,11 +54,11 @@ export default function Login({ onSuccess }) {
         <form onSubmit={handleSubmit} className="space-y-6 mt-8">
           <div>
             <label className="block text-base font-medium">Email</label>
-            <input className="mt-1.5 w-full border rounded-xl p-3.5 text-lg focus:outline-none focus:ring-2 focus:ring-brand-500" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input className="mt-1.5 w-full border rounded-xl p-3.5 text-lg focus:outline-none focus:ring-2 focus:ring-brand-500" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
           </div>
           <div>
             <label className="block text-base font-medium">Password</label>
-            <input className="mt-1.5 w-full border rounded-xl p-3.5 text-lg focus:outline-none focus:ring-2 focus:ring-brand-500" type="password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <input className="mt-1.5 w-full border rounded-xl p-3.5 text-lg focus:outline-none focus:ring-2 focus:ring-brand-500" type="password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
           </div>
           {error && <p className="text-red-600 text-sm">{error}</p>}
           <button disabled={loading} className="w-full rounded-xl py-3.5 text-lg font-medium text-white shadow shadow-brand-500/30 hover:shadow-glow transition" style={{ backgroundImage: 'linear-gradient(135deg,#6366f1 0%, #06b6d4 100%)' }}>{loading ? 'Logging in...' : 'Login'}</button>

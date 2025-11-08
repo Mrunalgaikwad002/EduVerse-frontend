@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 export default function Hero() {
   return (
     <section className="relative overflow-hidden">
@@ -15,7 +17,16 @@ export default function Hero() {
           </div>
           <div className="hidden md:block">
             <div className="rounded-3xl border bg-white p-4 shadow-sm">
-              <div className="h-64 w-full rounded-2xl bg-gradient-to-tr from-brand-500 to-accent-500 opacity-90" />
+              <div className="relative w-full rounded-2xl overflow-hidden bg-gray-50 flex items-center justify-center" style={{ minHeight: '400px' }}>
+                <Image 
+                  src="/main.png" 
+                  alt="EduVerse Learning Platform" 
+                  width={600}
+                  height={400}
+                  className="object-contain rounded-2xl"
+                  priority
+                />
+              </div>
             </div>
           </div>
         </div>
