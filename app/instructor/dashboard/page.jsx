@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { apiFetch, setAuthToken } from '../../../lib/api';
 import InstructorOverview from '../../../components/instructor/Overview';
@@ -8,7 +8,7 @@ import InstructorStudents from '../../../components/instructor/Students';
 import InstructorAnalytics from '../../../components/instructor/Analytics';
 import InstructorSettings from '../../../components/instructor/Settings';
 
-export default function InstructorDashboardPage() {
+function InstructorDashboardContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [user, setUser] = useState(null);
@@ -87,6 +87,14 @@ export default function InstructorDashboardPage() {
         {active === 'settings' && <InstructorSettings user={user} />}
       </div>
     </>
+  );
+}
+
+export default function InstructorDashboardPage() {
+  return (
+    <Suspense fallback={<div className="px-6 py-10"><div className="text-center py-12">Loading...</div></div>}>
+      <InstructorDashboardContent />
+    </Suspense>
   );
 }
 

@@ -1,10 +1,10 @@
 "use client";
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import InstructorSidebar from '../instructor/Sidebar';
 import { apiFetch, setAuthToken, getAuthToken } from '../../lib/api';
 
-export default function InstructorLayout({ children }) {
+function InstructorLayoutContent({ children }) {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -95,6 +95,14 @@ export default function InstructorLayout({ children }) {
         {children}
       </div>
     </main>
+  );
+}
+
+export default function InstructorLayout({ children }) {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+      <InstructorLayoutContent>{children}</InstructorLayoutContent>
+    </Suspense>
   );
 }
 

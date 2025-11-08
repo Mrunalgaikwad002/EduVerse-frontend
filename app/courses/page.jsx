@@ -1,9 +1,9 @@
 "use client";
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { apiFetch } from '../../lib/api';
 
-export default function CoursesPage() {
+function CoursesContent() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -88,6 +88,14 @@ export default function CoursesPage() {
           </div>
         )}
     </div>
+  );
+}
+
+export default function CoursesPage() {
+  return (
+    <Suspense fallback={<div className="px-6 py-10"><div className="text-center py-12">Loading...</div></div>}>
+      <CoursesContent />
+    </Suspense>
   );
 }
 

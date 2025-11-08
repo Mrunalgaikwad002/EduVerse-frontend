@@ -1,10 +1,10 @@
 "use client";
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import Sidebar from '../dashboard/Sidebar';
 import { apiFetch, setAuthToken, getAuthToken } from '../../lib/api';
 
-export default function AppLayout({ children }) {
+function AppLayoutContent({ children }) {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -94,6 +94,14 @@ export default function AppLayout({ children }) {
         {children}
       </div>
     </main>
+  );
+}
+
+export default function AppLayout({ children }) {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+      <AppLayoutContent>{children}</AppLayoutContent>
+    </Suspense>
   );
 }
 

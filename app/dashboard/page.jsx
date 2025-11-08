@@ -7,11 +7,11 @@ import Certificates from '../../components/dashboard/Certificates';
 import Notifications from '../../components/dashboard/Notifications';
 import Settings from '../../components/dashboard/Settings';
 import SearchBar from '../../components/dashboard/SearchBar';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { apiFetch, setAuthToken } from '../../lib/api';
 import { useRouter, useSearchParams } from 'next/navigation';
 
-export default function DashboardPage() {
+function DashboardContent() {
   const [user, setUser] = useState(null);
   const [active, setActive] = useState('overview');
   const [searchQuery, setSearchQuery] = useState('');
@@ -202,6 +202,14 @@ export default function DashboardPage() {
         {active === 'settings' && <Settings user={user} onSaveProfile={handleSaveProfile} onChangePassword={handleChangePassword} />}
       </div>
     </>
+  );
+}
+
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={<div className="px-6 py-10"><div className="text-center py-12">Loading...</div></div>}>
+      <DashboardContent />
+    </Suspense>
   );
 }
 
